@@ -1,0 +1,131 @@
+{
+  "postures": [
+    "standing",
+    "walking",
+    "sitting"
+  ],
+  "rules": [
+    {
+      "id": "requires_standing_for_walk",
+      "when": {
+        "movement_ids": [
+          "walk_forward",
+          "walk_backward",
+          "walk_sideways",
+          "step_forward",
+          "step_side"
+        ]
+      },
+      "requires_any_posture": [
+        "standing",
+        "walking"
+      ],
+      "message": "This action requires a standing or walking posture.",
+      "suggested_movements": [
+        "stand_up"
+      ]
+    },
+    {
+      "id": "sit_requires_standing",
+      "when": {
+        "movement_ids": [
+          "sit_down"
+        ]
+      },
+      "requires_any_posture": [
+        "standing"
+      ],
+      "message": "The person must be standing before sitting down.",
+      "suggested_movements": []
+    },
+    {
+      "id": "stand_requires_sitting",
+      "when": {
+        "movement_ids": [
+          "stand_up"
+        ]
+      },
+      "requires_any_posture": [
+        "sitting"
+      ],
+      "message": "The person must be seated before standing up.",
+      "suggested_movements": []
+    },
+    {
+      "id": "stop_requires_walking",
+      "when": {
+        "movement_ids": [
+          "stop_walking"
+        ]
+      },
+      "requires_any_posture": [
+        "walking"
+      ],
+      "message": "The person must be walking before stopping.",
+      "suggested_movements": []
+    },
+    {
+      "id": "walk_transition",
+      "when": {
+        "movement_ids": [
+          "begin_walking"
+        ]
+      },
+      "requires_any_posture": [
+        "standing"
+      ],
+      "message": "Begin walking from a standing posture.",
+      "suggested_movements": []
+    }
+  ],
+  "conflict_groups": [
+    {
+      "id": "mutually_exclusive_locomotion",
+      "movement_ids": [
+        "walk_forward",
+        "walk_backward",
+        "walk_sideways",
+        "sit_down",
+        "stand_up"
+      ],
+      "policy": "warn_if_same_time",
+      "message": "These major posture or locomotion actions should not run simultaneously by default."
+    },
+    {
+      "id": "single_turn_at_once",
+      "movement_ids": [
+        "quarter_turn",
+        "half_turn",
+        "full_turn"
+      ],
+      "policy": "warn_if_same_time",
+      "message": "Avoid overlapping multiple full-body turns."
+    }
+  ],
+  "overlap_defaults": {
+    "allowed": false,
+    "allow_pairs": [
+      [
+        "walk_forward",
+        "head_turn"
+      ],
+      [
+        "walk_forward",
+        "look_over_shoulder"
+      ],
+      [
+        "walk_forward",
+        "touch_hair"
+      ],
+      [
+        "walk_forward",
+        "raise_arm"
+      ],
+      [
+        "walk_forward",
+        "extend_arm"
+      ]
+    ],
+    "note": "Overlaps are optional and should be used sparingly. When enabled, verify that the actions are physically plausible."
+  }
+}

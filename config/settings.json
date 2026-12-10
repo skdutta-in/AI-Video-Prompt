@@ -1,0 +1,155 @@
+{
+  "app": {
+    "name": "MotionCraft",
+    "version": "1.0.0",
+    "scope": "movement_only"
+  },
+  "video_durations_seconds": [
+    5,
+    8,
+    10,
+    15,
+    20
+  ],
+  "defaults": {
+    "video_duration_seconds": 10,
+    "movement_style": "graceful",
+    "movement_intensity": "moderate",
+    "movement_speed": "natural",
+    "transition_smoothness": "smooth",
+    "body_coordination": "balanced",
+    "motion_realism": "realistic",
+    "action_continuity": "connected",
+    "natural_movement_variation": true,
+    "auto_insert_prerequisites": false,
+    "allow_overlaps": false
+  },
+  "global_options": {
+    "movement_style": [
+      {
+        "id": "natural",
+        "label": "Natural",
+        "instruction": "Use relaxed, everyday body language and believable movement."
+      },
+      {
+        "id": "graceful",
+        "label": "Graceful",
+        "instruction": "Use flowing, controlled and elegant movement without exaggerated gestures."
+      },
+      {
+        "id": "elegant",
+        "label": "Elegant",
+        "instruction": "Use poised, refined and deliberate movement."
+      },
+      {
+        "id": "playful",
+        "label": "Playful",
+        "instruction": "Use light, lively and expressive movement while keeping it believable."
+      },
+      {
+        "id": "confident",
+        "label": "Confident",
+        "instruction": "Use assured posture and purposeful, controlled movement."
+      }
+    ],
+    "movement_intensity": [
+      {
+        "id": "subtle",
+        "label": "Subtle",
+        "instruction": "Keep movement small and understated."
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "instruction": "Use clearly visible but controlled movement."
+      },
+      {
+        "id": "expressive",
+        "label": "Expressive",
+        "instruction": "Make gestures more pronounced while preserving natural proportions and balance."
+      }
+    ],
+    "movement_speed": [
+      {
+        "id": "slow",
+        "label": "Slow",
+        "instruction": "Perform actions slowly and deliberately."
+      },
+      {
+        "id": "natural",
+        "label": "Natural",
+        "instruction": "Use a comfortable, lifelike pace."
+      },
+      {
+        "id": "brisk",
+        "label": "Brisk",
+        "instruction": "Use a slightly quicker pace without abrupt or jerky motion."
+      }
+    ],
+    "transition_smoothness": [
+      {
+        "id": "gentle",
+        "label": "Gentle",
+        "instruction": "Use soft, gradual transitions."
+      },
+      {
+        "id": "smooth",
+        "label": "Smooth",
+        "instruction": "Blend actions fluidly with no sudden pose changes."
+      },
+      {
+        "id": "continuous",
+        "label": "Continuous",
+        "instruction": "Maintain uninterrupted motion between actions."
+      }
+    ],
+    "body_coordination": [
+      {
+        "id": "relaxed",
+        "label": "Relaxed",
+        "instruction": "Keep shoulders, arms, torso and legs relaxed."
+      },
+      {
+        "id": "balanced",
+        "label": "Balanced",
+        "instruction": "Maintain realistic balance, weight distribution and coordinated limbs."
+      },
+      {
+        "id": "coordinated",
+        "label": "Coordinated",
+        "instruction": "Coordinate upper-body and lower-body movement naturally."
+      }
+    ],
+    "motion_realism": [
+      {
+        "id": "realistic",
+        "label": "Realistic",
+        "instruction": "Use anatomically plausible movement and realistic physical timing."
+      },
+      {
+        "id": "cinematic",
+        "label": "Cinematic",
+        "instruction": "Use polished, camera-ready movement while retaining realistic biomechanics."
+      }
+    ],
+    "action_continuity": [
+      {
+        "id": "independent",
+        "label": "Independent actions",
+        "instruction": "Complete each action clearly before beginning the next."
+      },
+      {
+        "id": "connected",
+        "label": "Connected actions",
+        "instruction": "Connect each action into one coherent continuous performance."
+      }
+    ]
+  },
+  "validation": {
+    "minimum_action_duration_seconds": 0.5,
+    "maximum_action_duration_seconds": 12,
+    "timeline_must_fit_video_duration": true,
+    "overlap_disabled_by_default": true,
+    "warn_on_unresolved_prerequisite": true
+  }
+}

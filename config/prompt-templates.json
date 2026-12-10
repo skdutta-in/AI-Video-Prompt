@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "reference_preservation": "Use the uploaded reference image as the visual source. Preserve the subject's identity, facial features, body proportions, hairstyle, clothing, accessories and original environment. Do not redesign or replace the subject. Keep visual continuity consistent throughout the clip.",
+  "opening": "Create a {duration}-second image-to-video sequence using the supplied reference image as the starting frame.",
+  "global_instruction": "Overall movement style: {style}. Movement intensity: {intensity}. Movement pace: {speed}. Transition quality: {smoothness}. Body coordination: {coordination}. Motion treatment: {realism}. {continuity}",
+  "natural_variation": "Include only subtle, physically plausible secondary motion such as natural balance adjustments and gentle settling between actions. Do not introduce additional major gestures or poses beyond the timeline.",
+  "action_format": "From {start}s to {end}s: {instruction} {options} Perform the action at a {speed} pace, maintaining natural balance and realistic body mechanics.",
+  "transition_format": "Transition: {transition}",
+  "closing": "Keep the movement anatomically plausible, fluid and temporally consistent. Avoid sudden pose changes, limb distortions, foot sliding, unintended extra gestures or changes to the reference appearance. Finish in the specified final posture and maintain it naturally until the clip ends.",
+  "negative_prompt": "unnatural limb movement, distorted hands, extra fingers, duplicated limbs, broken joints, impossible body angles, foot sliding, sudden body-position changes, jerky transitions, unintended extra gestures, identity drift, clothing changes, background changes, flickering, warping",
+  "output_sections": [
+    "Main prompt",
+    "Timeline breakdown",
+    "Negative prompt"
+  ]
+}

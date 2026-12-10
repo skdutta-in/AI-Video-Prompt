@@ -1,0 +1,72 @@
+{
+  "default": {
+    "id": "smooth_settle",
+    "label": "Smooth settle",
+    "instruction": "Finish the current action with controlled deceleration, then flow naturally into the next action."
+  },
+  "options": [
+    {
+      "id": "continuous_flow",
+      "label": "Continuous flow",
+      "instruction": "Carry the momentum of the previous movement naturally into the next action."
+    },
+    {
+      "id": "brief_settle",
+      "label": "Brief settle",
+      "instruction": "Pause momentarily in a balanced position before beginning the next action."
+    },
+    {
+      "id": "gentle_deceleration",
+      "label": "Gentle deceleration",
+      "instruction": "Gradually slow the previous action before transitioning."
+    },
+    {
+      "id": "turn_into_action",
+      "label": "Turn into next action",
+      "instruction": "Use a natural body or foot turn to orient into the next action."
+    },
+    {
+      "id": "weight_transfer",
+      "label": "Weight transfer",
+      "instruction": "Transfer body weight smoothly to support the next movement."
+    }
+  ],
+  "rules": [
+    {
+      "from_tags": [
+        "walking"
+      ],
+      "to_tags": [
+        "posing"
+      ],
+      "recommended": "gentle_deceleration"
+    },
+    {
+      "from_tags": [
+        "standing"
+      ],
+      "to_tags": [
+        "walking"
+      ],
+      "recommended": "weight_transfer"
+    },
+    {
+      "from_tags": [
+        "turn"
+      ],
+      "to_tags": [
+        "walking"
+      ],
+      "recommended": "brief_settle"
+    },
+    {
+      "from_tags": [
+        "posture_change"
+      ],
+      "to_tags": [
+        "walking"
+      ],
+      "recommended": "weight_transfer"
+    }
+  ]
+}

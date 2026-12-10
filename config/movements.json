@@ -1,0 +1,1162 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "standing",
+      "label": "Standing",
+      "description": "Neutral stances and weight shifts"
+    },
+    {
+      "id": "walking",
+      "label": "Walking and stepping",
+      "description": "Locomotion and steps"
+    },
+    {
+      "id": "turning",
+      "label": "Turning",
+      "description": "Body orientation changes"
+    },
+    {
+      "id": "hand_gestures",
+      "label": "Hand gestures",
+      "description": "Hand actions and gestures"
+    },
+    {
+      "id": "arm_movement",
+      "label": "Arm and shoulder movement",
+      "description": "Arm and shoulder actions"
+    },
+    {
+      "id": "leg_movement",
+      "label": "Leg movement",
+      "description": "Leg placement and stance"
+    },
+    {
+      "id": "head_movement",
+      "label": "Head movement",
+      "description": "Head turns and tilts"
+    },
+    {
+      "id": "body_posture",
+      "label": "Body posture",
+      "description": "Torso posture and lean"
+    },
+    {
+      "id": "posing",
+      "label": "Posing",
+      "description": "Composed pose actions"
+    },
+    {
+      "id": "transitions",
+      "label": "Posture transitions",
+      "description": "Move between sitting, standing and walking"
+    }
+  ],
+  "movements": [
+    {
+      "id": "stand_neutral",
+      "name": "Stand Naturally",
+      "category": "standing",
+      "description": "Stand in a relaxed, neutral upright position.",
+      "prompt_instruction": "Stand in a relaxed, neutral upright position.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 8,
+        "default": 2
+      },
+      "options": {
+        "stance": [
+          "feet comfortably apart",
+          "feet close together",
+          "one foot slightly forward"
+        ],
+        "arms": [
+          "relaxed at sides",
+          "hands lightly together"
+        ]
+      },
+      "tags": [
+        "standing",
+        "base"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "shift_weight",
+      "name": "Shift Body Weight",
+      "category": "standing",
+      "description": "Gently transfer weight from one leg to the other while maintaining balance.",
+      "prompt_instruction": "Gently transfer weight from one leg to the other while maintaining balance.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 6,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "left to right",
+          "right to left",
+          "gentle alternating shift"
+        ],
+        "intensity": [
+          "subtle",
+          "moderate"
+        ]
+      },
+      "tags": [
+        "standing",
+        "weight_shift"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "gentle_sway",
+      "name": "Gentle Body Sway",
+      "category": "standing",
+      "description": "Make a small, controlled side-to-side body sway.",
+      "prompt_instruction": "Make a small, controlled side-to-side body sway.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 8,
+        "default": 3
+      },
+      "options": {
+        "direction": [
+          "side to side",
+          "slight forward and back"
+        ],
+        "intensity": [
+          "subtle",
+          "moderate"
+        ]
+      },
+      "tags": [
+        "standing",
+        "torso"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "straighten_posture",
+      "name": "Straighten Posture",
+      "category": "body_posture",
+      "description": "Gently lengthen the spine and settle into an upright posture.",
+      "prompt_instruction": "Gently lengthen the spine and settle into an upright posture.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {},
+      "tags": [
+        "standing",
+        "posture"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "slight_lean",
+      "name": "Slight Body Lean",
+      "category": "body_posture",
+      "description": "Lean the upper body slightly in the selected direction and return with balance.",
+      "prompt_instruction": "Lean the upper body slightly in the selected direction and return with balance.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "slightly forward",
+          "slightly left",
+          "slightly right",
+          "slightly back"
+        ]
+      },
+      "tags": [
+        "standing",
+        "torso"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "walk_forward",
+      "name": "Walk Forward",
+      "category": "walking",
+      "description": "Take a specified number of natural steps forward.",
+      "prompt_instruction": "Take a specified number of natural steps forward.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing",
+        "walking"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 8,
+        "default": 3
+      },
+      "options": {
+        "direction": [
+          "forward",
+          "diagonal left",
+          "diagonal right"
+        ],
+        "speed": [
+          "slow",
+          "natural",
+          "brisk"
+        ],
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "tags": [
+        "walking",
+        "locomotion"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "walk_backward",
+      "name": "Walk Backward",
+      "category": "walking",
+      "description": "Take small, careful steps backward while maintaining balance.",
+      "prompt_instruction": "Take small, careful steps backward while maintaining balance.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing",
+        "walking"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 6,
+        "default": 2
+      },
+      "options": {
+        "steps": [
+          1,
+          2,
+          3
+        ],
+        "speed": [
+          "slow",
+          "natural"
+        ]
+      },
+      "tags": [
+        "walking",
+        "locomotion"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "walk_sideways",
+      "name": "Walk Sideways",
+      "category": "walking",
+      "description": "Take controlled sideways steps in the selected direction.",
+      "prompt_instruction": "Take controlled sideways steps in the selected direction.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing",
+        "walking"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 6,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "tags": [
+        "walking",
+        "locomotion"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "step_forward",
+      "name": "Step Forward",
+      "category": "walking",
+      "description": "Move one foot forward and transfer weight naturally.",
+      "prompt_instruction": "Move one foot forward and transfer weight naturally.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "foot": [
+          "left",
+          "right"
+        ],
+        "size": [
+          "small",
+          "medium"
+        ]
+      },
+      "tags": [
+        "walking",
+        "step"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "step_side",
+      "name": "Step Sideways",
+      "category": "walking",
+      "description": "Step to one side and settle into a balanced stance.",
+      "prompt_instruction": "Step to one side and settle into a balanced stance.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "size": [
+          "small",
+          "medium"
+        ]
+      },
+      "tags": [
+        "walking",
+        "step"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "quarter_turn",
+      "name": "Quarter Turn",
+      "category": "turning",
+      "description": "Rotate the body approximately a quarter turn and settle into the new orientation.",
+      "prompt_instruction": "Rotate the body approximately a quarter turn and settle into the new orientation.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "pivot": [
+          "left foot",
+          "right foot",
+          "natural foot adjustment"
+        ]
+      },
+      "tags": [
+        "turn",
+        "standing"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "half_turn",
+      "name": "Half Turn",
+      "category": "turning",
+      "description": "Turn the body approximately halfway around with controlled foot placement.",
+      "prompt_instruction": "Turn the body approximately halfway around with controlled foot placement.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 6,
+        "default": 3
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "finish": [
+          "face camera",
+          "three-quarter angle",
+          "profile"
+        ]
+      },
+      "tags": [
+        "turn",
+        "standing"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "full_turn",
+      "name": "Full Turn",
+      "category": "turning",
+      "description": "Complete one controlled full-body turn and return to a stable stance.",
+      "prompt_instruction": "Complete one controlled full-body turn and return to a stable stance.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 2,
+        "max": 8,
+        "default": 4
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "speed": [
+          "slow",
+          "natural"
+        ]
+      },
+      "tags": [
+        "turn",
+        "standing"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "look_over_shoulder",
+      "name": "Look Over Shoulder",
+      "category": "head_movement",
+      "description": "Turn the head and upper torso slightly to glance back over one shoulder.",
+      "prompt_instruction": "Turn the head and upper torso slightly to glance back over one shoulder.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing",
+        "walking"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "return": [
+          "hold glance",
+          "return to camera"
+        ]
+      },
+      "tags": [
+        "head",
+        "turn"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "head_tilt",
+      "name": "Gentle Head Tilt",
+      "category": "head_movement",
+      "description": "Tilt the head slightly and return to a comfortable neutral position.",
+      "prompt_instruction": "Tilt the head slightly and return to a comfortable neutral position.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing",
+        "walking"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "intensity": [
+          "subtle",
+          "moderate"
+        ]
+      },
+      "tags": [
+        "head"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "head_turn",
+      "name": "Turn Head",
+      "category": "head_movement",
+      "description": "Turn the head naturally in the selected direction and optionally return.",
+      "prompt_instruction": "Turn the head naturally in the selected direction and optionally return.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing",
+        "walking"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "finish": [
+          "hold position",
+          "return to camera"
+        ]
+      },
+      "tags": [
+        "head"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "touch_hair",
+      "name": "Touch Hair",
+      "category": "hand_gestures",
+      "description": "Raise one hand naturally to touch or lightly adjust the hair, then lower it.",
+      "prompt_instruction": "Raise one hand naturally to touch or lightly adjust the hair, then lower it.",
+      "starting_posture": [
+        "standing",
+        "walking"
+      ],
+      "ending_posture": [
+        "standing",
+        "walking"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 6,
+        "default": 3
+      },
+      "options": {
+        "hand": [
+          "left",
+          "right"
+        ],
+        "action": [
+          "lightly touch hair",
+          "smooth hair near temple",
+          "tuck hair behind ear"
+        ],
+        "finish": [
+          "lower hand to side",
+          "rest hand near waist"
+        ]
+      },
+      "tags": [
+        "hand",
+        "gesture"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "adjust_earring",
+      "name": "Adjust Earring",
+      "category": "hand_gestures",
+      "description": "Bring one hand briefly toward the ear as if adjusting an earring, then lower it.",
+      "prompt_instruction": "Bring one hand briefly toward the ear as if adjusting an earring, then lower it.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "default": 2
+      },
+      "options": {
+        "hand": [
+          "left",
+          "right"
+        ],
+        "finish": [
+          "lower hand naturally",
+          "rest hand near waist"
+        ]
+      },
+      "tags": [
+        "hand",
+        "gesture"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "hand_on_waist",
+      "name": "Place Hand on Waist",
+      "category": "hand_gestures",
+      "description": "Move one hand to rest naturally on the waist or hip.",
+      "prompt_instruction": "Move one hand to rest naturally on the waist or hip.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "hand": [
+          "left",
+          "right"
+        ],
+        "finish": [
+          "hold position",
+          "return hand to side"
+        ]
+      },
+      "tags": [
+        "hand",
+        "pose"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "hands_together",
+      "name": "Bring Hands Together",
+      "category": "hand_gestures",
+      "description": "Bring both hands gently together in front of the body.",
+      "prompt_instruction": "Bring both hands gently together in front of the body.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "position": [
+          "in front of waist",
+          "loosely at mid-torso"
+        ]
+      },
+      "tags": [
+        "hands",
+        "gesture"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "raise_arm",
+      "name": "Raise Arm",
+      "category": "arm_movement",
+      "description": "Raise one arm smoothly to the selected height and lower or hold it.",
+      "prompt_instruction": "Raise one arm smoothly to the selected height and lower or hold it.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "default": 2
+      },
+      "options": {
+        "arm": [
+          "left",
+          "right"
+        ],
+        "height": [
+          "waist",
+          "shoulder",
+          "above head"
+        ],
+        "finish": [
+          "lower naturally",
+          "hold briefly"
+        ]
+      },
+      "tags": [
+        "arm"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "extend_arm",
+      "name": "Extend Arm",
+      "category": "arm_movement",
+      "description": "Extend one arm gently outward and return it to a relaxed position.",
+      "prompt_instruction": "Extend one arm gently outward and return it to a relaxed position.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "default": 2
+      },
+      "options": {
+        "arm": [
+          "left",
+          "right"
+        ],
+        "direction": [
+          "sideways",
+          "slightly forward"
+        ]
+      },
+      "tags": [
+        "arm"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "shoulder_roll",
+      "name": "Gentle Shoulder Roll",
+      "category": "arm_movement",
+      "description": "Make one small, relaxed shoulder roll and settle naturally.",
+      "prompt_instruction": "Make one small, relaxed shoulder roll and settle naturally.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "direction": [
+          "backward",
+          "forward"
+        ],
+        "repetitions": [
+          1,
+          2
+        ]
+      },
+      "tags": [
+        "shoulder"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "cross_arms",
+      "name": "Cross Arms",
+      "category": "arm_movement",
+      "description": "Bring the arms into a relaxed crossed-arm position, avoiding stiffness.",
+      "prompt_instruction": "Bring the arms into a relaxed crossed-arm position, avoiding stiffness.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "default": 3
+      },
+      "options": {
+        "finish": [
+          "hold crossed arms",
+          "uncross and relax"
+        ]
+      },
+      "tags": [
+        "arms",
+        "pose"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "cross_legs",
+      "name": "Cross Legs",
+      "category": "leg_movement",
+      "description": "Cross one leg gently in front of the other while maintaining a stable stance.",
+      "prompt_instruction": "Cross one leg gently in front of the other while maintaining a stable stance.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "default": 3
+      },
+      "options": {
+        "leg": [
+          "left in front",
+          "right in front"
+        ],
+        "finish": [
+          "hold pose",
+          "return to parallel stance"
+        ]
+      },
+      "tags": [
+        "legs",
+        "pose"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "leg_forward",
+      "name": "Place One Leg Forward",
+      "category": "leg_movement",
+      "description": "Place one foot slightly forward to create a relaxed fashion stance.",
+      "prompt_instruction": "Place one foot slightly forward to create a relaxed fashion stance.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "leg": [
+          "left",
+          "right"
+        ],
+        "distance": [
+          "slight",
+          "moderate"
+        ]
+      },
+      "tags": [
+        "legs",
+        "pose"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "knee_bend",
+      "name": "Slight Knee Bend",
+      "category": "leg_movement",
+      "description": "Bend the knees slightly and return to a comfortable upright stance.",
+      "prompt_instruction": "Bend the knees slightly and return to a comfortable upright stance.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {
+        "depth": [
+          "very slight",
+          "slight"
+        ]
+      },
+      "tags": [
+        "legs",
+        "standing"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "hands_on_hips",
+      "name": "Hands on Hips Pose",
+      "category": "posing",
+      "description": "Place both hands comfortably on the hips and settle into a confident pose.",
+      "prompt_instruction": "Place both hands comfortably on the hips and settle into a confident pose.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 6,
+        "default": 3
+      },
+      "options": {},
+      "tags": [
+        "pose",
+        "standing"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "side_pose",
+      "name": "Three-Quarter Side Pose",
+      "category": "posing",
+      "description": "Rotate into a three-quarter body angle and hold a balanced pose.",
+      "prompt_instruction": "Rotate into a three-quarter body angle and hold a balanced pose.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 6,
+        "default": 3
+      },
+      "options": {
+        "direction": [
+          "left",
+          "right"
+        ],
+        "arms": [
+          "relaxed",
+          "one hand on waist"
+        ]
+      },
+      "tags": [
+        "pose",
+        "standing"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "final_pose",
+      "name": "Finish in a Confident Pose",
+      "category": "posing",
+      "description": "Settle into a clear, balanced finishing pose and hold it briefly.",
+      "prompt_instruction": "Settle into a clear, balanced finishing pose and hold it briefly.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 6,
+        "default": 3
+      },
+      "options": {
+        "stance": [
+          "neutral stance",
+          "one foot forward",
+          "legs gently crossed"
+        ],
+        "arms": [
+          "relaxed at sides",
+          "one hand on waist",
+          "hands loosely together"
+        ]
+      },
+      "tags": [
+        "pose",
+        "ending"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "sit_down",
+      "name": "Sit Down",
+      "category": "transitions",
+      "description": "Bend naturally at the knees and hips and lower into a seated position.",
+      "prompt_instruction": "Bend naturally at the knees and hips and lower into a seated position.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "sitting"
+      ],
+      "duration": {
+        "min": 2,
+        "max": 8,
+        "default": 4
+      },
+      "options": {
+        "seat_style": [
+          "controlled and upright",
+          "relaxed"
+        ],
+        "arms": [
+          "natural balance",
+          "hands resting near thighs"
+        ]
+      },
+      "tags": [
+        "transition",
+        "posture_change"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "stand_up",
+      "name": "Stand Up",
+      "category": "transitions",
+      "description": "Rise smoothly from a seated position into a stable standing posture.",
+      "prompt_instruction": "Rise smoothly from a seated position into a stable standing posture.",
+      "starting_posture": [
+        "sitting"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 2,
+        "max": 8,
+        "default": 4
+      },
+      "options": {
+        "arms": [
+          "use natural support",
+          "rise without visible support"
+        ]
+      },
+      "tags": [
+        "transition",
+        "posture_change"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "begin_walking",
+      "name": "Begin Walking",
+      "category": "transitions",
+      "description": "Shift weight and initiate a natural walking motion from a standing position.",
+      "prompt_instruction": "Shift weight and initiate a natural walking motion from a standing position.",
+      "starting_posture": [
+        "standing"
+      ],
+      "ending_posture": [
+        "walking"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {},
+      "tags": [
+        "transition",
+        "locomotion"
+      ],
+      "supports_overlap": false
+    },
+    {
+      "id": "stop_walking",
+      "name": "Stop Walking",
+      "category": "transitions",
+      "description": "Slow the steps, bring the feet to a stable stance and settle naturally.",
+      "prompt_instruction": "Slow the steps, bring the feet to a stable stance and settle naturally.",
+      "starting_posture": [
+        "walking"
+      ],
+      "ending_posture": [
+        "standing"
+      ],
+      "duration": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "options": {},
+      "tags": [
+        "transition",
+        "locomotion"
+      ],
+      "supports_overlap": false
+    }
+  ]
+}

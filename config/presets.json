@@ -1,0 +1,257 @@
+{
+  "version": "1.0",
+  "presets": [
+    {
+      "id": "elegant_standing_showcase",
+      "name": "Elegant Standing Showcase",
+      "duration_seconds": 10,
+      "description": "A calm sequence of small gestures and a polished finishing pose.",
+      "global_settings": {
+        "movement_style": "graceful",
+        "movement_intensity": "subtle",
+        "movement_speed": "natural",
+        "transition_smoothness": "smooth"
+      },
+      "timeline": [
+        {
+          "movement_id": "stand_neutral",
+          "duration": 2,
+          "options": {
+            "stance": "one foot slightly forward",
+            "arms": "relaxed at sides"
+          }
+        },
+        {
+          "movement_id": "shift_weight",
+          "duration": 2,
+          "options": {
+            "direction": "gentle alternating shift",
+            "intensity": "subtle"
+          }
+        },
+        {
+          "movement_id": "touch_hair",
+          "duration": 3,
+          "options": {
+            "hand": "right",
+            "action": "tuck hair behind ear",
+            "finish": "lower hand to side"
+          }
+        },
+        {
+          "movement_id": "final_pose",
+          "duration": 3,
+          "options": {
+            "stance": "one foot forward",
+            "arms": "one hand on waist"
+          }
+        }
+      ]
+    },
+    {
+      "id": "graceful_fashion_walk",
+      "name": "Graceful Fashion Walk",
+      "duration_seconds": 10,
+      "description": "A short forward walk with a controlled finish.",
+      "global_settings": {
+        "movement_style": "elegant",
+        "movement_intensity": "moderate",
+        "movement_speed": "natural",
+        "transition_smoothness": "continuous"
+      },
+      "timeline": [
+        {
+          "movement_id": "stand_neutral",
+          "duration": 1,
+          "options": {
+            "stance": "one foot slightly forward",
+            "arms": "relaxed at sides"
+          }
+        },
+        {
+          "movement_id": "begin_walking",
+          "duration": 1,
+          "options": {}
+        },
+        {
+          "movement_id": "walk_forward",
+          "duration": 4,
+          "options": {
+            "direction": "forward",
+            "speed": "natural",
+            "steps": 2
+          }
+        },
+        {
+          "movement_id": "stop_walking",
+          "duration": 1,
+          "options": {}
+        },
+        {
+          "movement_id": "side_pose",
+          "duration": 3,
+          "options": {
+            "direction": "left",
+            "arms": "one hand on waist"
+          }
+        }
+      ]
+    },
+    {
+      "id": "traditional_graceful_pose",
+      "name": "Traditional Graceful Poses",
+      "duration_seconds": 10,
+      "description": "Gentle, composed movements suitable for showcasing a traditional outfit without changing the outfit.",
+      "global_settings": {
+        "movement_style": "graceful",
+        "movement_intensity": "subtle",
+        "movement_speed": "slow",
+        "transition_smoothness": "gentle"
+      },
+      "timeline": [
+        {
+          "movement_id": "stand_neutral",
+          "duration": 2,
+          "options": {
+            "stance": "feet comfortably apart",
+            "arms": "hands lightly together"
+          }
+        },
+        {
+          "movement_id": "hands_together",
+          "duration": 2,
+          "options": {
+            "position": "in front of waist"
+          }
+        },
+        {
+          "movement_id": "quarter_turn",
+          "duration": 2,
+          "options": {
+            "direction": "right",
+            "pivot": "natural foot adjustment"
+          }
+        },
+        {
+          "movement_id": "look_over_shoulder",
+          "duration": 2,
+          "options": {
+            "direction": "left",
+            "return": "return to camera"
+          }
+        },
+        {
+          "movement_id": "final_pose",
+          "duration": 2,
+          "options": {
+            "stance": "one foot forward",
+            "arms": "hands loosely together"
+          }
+        }
+      ]
+    },
+    {
+      "id": "playful_pose_sequence",
+      "name": "Playful Posing",
+      "duration_seconds": 8,
+      "description": "Light gestures and a relaxed final pose.",
+      "global_settings": {
+        "movement_style": "playful",
+        "movement_intensity": "moderate",
+        "movement_speed": "natural",
+        "transition_smoothness": "smooth"
+      },
+      "timeline": [
+        {
+          "movement_id": "shift_weight",
+          "duration": 2,
+          "options": {
+            "direction": "gentle alternating shift",
+            "intensity": "moderate"
+          }
+        },
+        {
+          "movement_id": "head_tilt",
+          "duration": 2,
+          "options": {
+            "direction": "left",
+            "intensity": "subtle"
+          }
+        },
+        {
+          "movement_id": "shoulder_roll",
+          "duration": 2,
+          "options": {
+            "direction": "backward",
+            "repetitions": 1
+          }
+        },
+        {
+          "movement_id": "final_pose",
+          "duration": 2,
+          "options": {
+            "stance": "neutral stance",
+            "arms": "relaxed at sides"
+          }
+        }
+      ]
+    },
+    {
+      "id": "confident_fashion_showcase",
+      "name": "Confident Fashion Showcase",
+      "duration_seconds": 15,
+      "description": "A deliberate walk, turn and strong finishing stance.",
+      "global_settings": {
+        "movement_style": "confident",
+        "movement_intensity": "moderate",
+        "movement_speed": "natural",
+        "transition_smoothness": "smooth"
+      },
+      "timeline": [
+        {
+          "movement_id": "stand_neutral",
+          "duration": 2,
+          "options": {
+            "stance": "one foot slightly forward",
+            "arms": "relaxed at sides"
+          }
+        },
+        {
+          "movement_id": "walk_forward",
+          "duration": 5,
+          "options": {
+            "direction": "forward",
+            "speed": "natural",
+            "steps": 3
+          }
+        },
+        {
+          "movement_id": "stop_walking",
+          "duration": 1,
+          "options": {}
+        },
+        {
+          "movement_id": "half_turn",
+          "duration": 3,
+          "options": {
+            "direction": "right",
+            "finish": "three-quarter angle"
+          }
+        },
+        {
+          "movement_id": "hands_on_hips",
+          "duration": 2,
+          "options": {}
+        },
+        {
+          "movement_id": "final_pose",
+          "duration": 2,
+          "options": {
+            "stance": "one foot forward",
+            "arms": "one hand on waist"
+          }
+        }
+      ]
+    }
+  ]
+}
