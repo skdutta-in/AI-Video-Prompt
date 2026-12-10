@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17243a">
+  <title>MotionCraft — Movement Prompt Generator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">M</div>
+    <div class="brand-copy"><strong>MotionCraft</strong><span>Woman Movement &amp; Posing Prompt Generator</span></div>
+    <span class="version-pill">V1.0</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">IMAGE-TO-VIDEO PROMPT STUDIO</p>
+        <h1>Build natural movement, <span>one moment at a time.</span></h1>
+        <p class="intro-copy">Create a timed sequence of body movements and poses, then turn it into a coherent AI video prompt. Character appearance and outfit remain anchored to your reference image.</p>
+      </div>
+      <div class="scope-note"><span class="scope-dot"></span> Movement-only workspace</div>
+    </section>
+
+    <section class="toolbar panel">
+      <div class="toolbar-left">
+        <label class="field compact-field">Preset library
+          <select id="presetSelect"><option value="">Choose a preset…</option></select>
+        </label>
+        <button class="btn btn-secondary" id="loadPresetBtn">Load preset</button>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn btn-ghost" id="newSequenceBtn">New sequence</button>
+        <button class="btn btn-secondary" id="exportJsonBtn">Export sequence JSON</button>
+        <label class="btn btn-secondary file-button">Import sequence JSON<input id="importJsonInput" type="file" accept=".json,application/json"></label>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="panel library-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">MOVEMENT LIBRARY</p><h2>Add an action</h2></div>
+        </div>
+        <label class="field">Category
+          <select id="categorySelect"></select>
+        </label>
+        <label class="field">Movement
+          <select id="movementSelect"></select>
+        </label>
+        <p id="movementDescription" class="help-text">Choose a movement to see what it does.</p>
+        <div id="addOptions" class="dynamic-options"></div>
+        <button class="btn btn-primary full-width" id="addMovementBtn">＋ Add to timeline</button>
+        <div class="library-tip"><strong>Tip</strong><span>Build actions in the order they should happen. You can edit and reorder them later.</span></div>
+      </aside>
+
+      <section class="panel timeline-panel">
+        <div class="panel-heading timeline-heading">
+          <div><p class="eyebrow">SEQUENCE BUILDER</p><h2>Your timeline</h2></div>
+          <span id="actionCount" class="count-pill">0 actions</span>
+        </div>
+        <div class="timeline-controls">
+          <label class="field compact-field">Video duration
+            <select id="videoDuration"></select>
+          </label>
+          <div class="timeline-total"><span>Total sequence</span><strong id="totalDuration">0.0s / 10s</strong></div>
+        </div>
+        <div id="timelineTrack" class="timeline-track"><div class="empty-state"><div class="empty-icon">＋</div><strong>Your timeline is empty</strong><span>Add movements from the library or load a preset.</span></div></div>
+        <div id="validationMessages" class="validation-list" aria-live="polite"></div>
+        <div class="timeline-footer"><span>Actions run chronologically. Overlap is disabled in V1 by default.</span><button class="text-button" id="clearTimelineBtn">Clear timeline</button></div>
+      </section>
+    </div>
+
+    <section class="panel settings-panel">
+      <div class="panel-heading"><div><p class="eyebrow">GLOBAL CONTROLS</p><h2>Movement style</h2></div><span class="subtle-label">Applies to the full sequence</span></div>
+      <div id="globalSettings" class="settings-grid"></div>
+      <label class="toggle-row"><input type="checkbox" id="naturalVariation" checked><span class="toggle-ui"></span><span><strong>Natural movement variation</strong><small>Add subtle balance adjustments and natural settling without inventing extra major actions.</small></span></label>
+    </section>
+
+    <section class="output-grid">
+      <section class="panel prompt-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PROMPT GENERATOR</p><h2>Generated prompt</h2></div><span class="output-status" id="outputStatus">Not generated</span></div>
+        <div class="output-actions">
+          <button class="btn btn-primary" id="generateBtn">Generate prompt</button>
+          <button class="btn btn-secondary" id="copyPromptBtn" disabled>Copy prompt</button>
+          <button class="btn btn-ghost" id="copyTimelineBtn" disabled>Copy timeline</button>
+        </div>
+        <div id="promptOutput" class="prompt-output"><div class="empty-output"><span>✦</span><strong>Your prompt will appear here</strong><small>Add at least one action, then generate your prompt.</small></div></div>
+        <div class="negative-wrap">
+          <label class="toggle-row negative-toggle"><input type="checkbox" id="includeNegative" checked><span class="toggle-ui"></span><span><strong>Include negative prompt</strong><small>Include common motion and consistency safeguards.</small></span></label>
+          <div id="negativeOutput" class="negative-output"></div>
+        </div>
+      </section>
+      <aside class="panel guidance-panel">
+        <p class="eyebrow">REFERENCE PRESERVATION</p>
+        <h2>Keep the original subject.</h2>
+        <p>MotionCraft generates movement instructions only. Its prompt asks the video model to preserve the reference image's:</p>
+        <ul class="preserve-list"><li>Identity and facial features</li><li>Body proportions</li><li>Hairstyle and accessories</li><li>Clothing and outfit details</li><li>Original background and environment</li></ul>
+        <div class="guidance-callout">For best results, use a clear reference image with the subject's body and intended movement area visible.</div>
+      </aside>
+    </section>
+
+    <footer><span>MotionCraft V1.0</span><span>Runs locally in your browser · No account or API key required</span></footer>
+  </main>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form method="dialog" id="editForm">
+      <div class="dialog-heading"><div><p class="eyebrow">TIMELINE ACTION</p><h2 id="editTitle">Edit movement</h2></div><button class="icon-button" value="cancel" aria-label="Close">✕</button></div>
+      <p id="editDescription" class="help-text"></p>
+      <label class="field">Duration (seconds)<input id="editDuration" type="number" min="0.5" max="12" step="0.5" required></label>
+      <div id="editOptions" class="dynamic-options"></div>
+      <label class="field">Transition to next action<select id="editTransition"></select></label>
+      <div class="dialog-actions"><button class="btn btn-secondary" value="cancel">Cancel</button><button class="btn btn-primary" id="saveEditBtn" value="save">Save changes</button></div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
